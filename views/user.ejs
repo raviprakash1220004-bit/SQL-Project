@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>users</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h1>All users</h1>
+    <form action="/add">
+        <button>join now / add user</button>
+    </form>
+    <br><br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>E-mail</th>
+        </tr>
+        <% for(let user of users){ %>
+            <tr>
+                <td> <%= user.id %></td>
+                <td> <%= user.username %></td>
+                <td> <%= user.email %></td>
+                <td>
+                    <form method="GET" action="/user/<%= user.id %>/edit">
+                        <button>edit username</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="get" action="/user/<%= user.id %>/delete">
+                        <button>delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+
+    
+
+    <div class="row head-row">
+        <div class="col id">ID</div>
+        <div class="col username">User Name</div>
+        <div class="col email">E-mail</div>
+    </div>
+
+    <% for(let user of users){ %>
+        <div class="row">
+            <div class="col id"><%= user.id %></div>
+            <div class="col username"><%= user.username %></div>
+            <div class="col email"><%= user.email %></div>
+        </div>
+    <% } %>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<style>
+    form{
+        display: inline;
+    }
+</style>
+<body>
+    <h2>Total number of users: <%= count %></h2>
+    <form action="/add">
+        <button>join now / add user</button>
+    </form>
+    <form action="/user">
+        <button>view all users</button>
+    </form>
+</body>
+</html>
